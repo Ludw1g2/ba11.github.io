@@ -52,6 +52,10 @@ body {
   overflow: hidden;
 }
 
+#page-header.full_page #scroll-down {
+  display: none;
+}
+
 #page-header::before {
   position: absolute;
   inset: 0;
@@ -88,6 +92,16 @@ body {
   top: 53%;
 }
 
+.motion-hero-media {
+  position: absolute;
+  inset: -2%;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+  transform-origin: center;
+}
+
 #site-title,
 #page-header .post-title {
   max-width: 780px;
@@ -107,11 +121,81 @@ body {
   border-radius: 4px;
   background: rgba(0, 42, 48, 0.48);
   color: #9cf5ef;
-  content: "MCU · Linux Kernel · C Networking";
+  content: "MCU / Linux Kernel / C Networking";
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0;
   text-shadow: none;
+}
+
+.motion-hero-kicker {
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 16px;
+  padding: 7px 12px;
+  border: 1px solid rgba(0, 214, 214, 0.34);
+  border-radius: 4px;
+  background: rgba(0, 42, 48, 0.48);
+  color: #9cf5ef;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-shadow: none;
+}
+
+.motion-hero-title-line {
+  display: block;
+}
+
+html.home-motion-ready #site-title::before {
+  content: none;
+}
+
+html.home-motion-ready #page-header.full_page .motion-hero-media {
+  transform: scale(1.03);
+  transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.home-motion-ready #page-header.full_page .motion-hero-kicker {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 360ms ease 70ms,
+    clip-path 480ms cubic-bezier(0.16, 1, 0.3, 1) 70ms,
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1) 70ms;
+}
+
+html.home-motion-ready #page-header.full_page .motion-hero-title-line {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 520ms ease 150ms,
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1) 150ms;
+}
+
+html.home-motion-ready #page-header.full_page #site-subtitle {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 480ms ease 230ms,
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1) 230ms;
+}
+
+html.home-motion-ready.home-motion-entered #page-header.full_page .motion-hero-media {
+  transform: scale(1);
+}
+
+html.home-motion-ready.home-motion-entered #page-header.full_page .motion-hero-kicker {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(0, 0, 0);
+}
+
+html.home-motion-ready.home-motion-entered #page-header.full_page .motion-hero-title-line,
+html.home-motion-ready.home-motion-entered #page-header.full_page #site-subtitle {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 #site-subtitle {
@@ -154,7 +238,7 @@ body {
   width: min(1180px, calc(100% - 32px));
 }
 
-#recent-posts > .recent-post-item,
+#recent-posts .recent-post-item,
 #aside-content .card-widget,
 #page,
 #post {
@@ -165,13 +249,16 @@ body {
   backdrop-filter: blur(14px);
 }
 
-#recent-posts > .recent-post-item {
+#recent-posts .recent-post-item {
   position: relative;
   overflow: hidden;
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms ease,
+    border-color 240ms ease;
 }
 
-#recent-posts > .recent-post-item::before {
+#recent-posts .recent-post-item::before {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -181,29 +268,93 @@ body {
   content: "";
 }
 
-#recent-posts > .recent-post-item:hover {
+#recent-posts .recent-post-item:hover {
   border-color: rgba(0, 166, 166, 0.32);
   box-shadow: 0 24px 70px rgba(17, 34, 40, 0.14);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
-#recent-posts > .recent-post-item .post_cover img {
+#recent-posts .recent-post-item .post_cover img {
   filter: saturate(0.95) contrast(1.05);
+  transform: scale(1.001);
+  transition:
+    filter 240ms ease,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#recent-posts > .recent-post-item .recent-post-info {
+#recent-posts .recent-post-item .recent-post-info {
   padding: 1.45rem 1.6rem;
 }
 
-#recent-posts > .recent-post-item .article-title {
+#recent-posts .recent-post-item .article-title {
+  padding-bottom: 3px;
   color: var(--xthba-text);
+  background-image: linear-gradient(90deg, var(--xthba-teal), var(--xthba-amber));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 2px;
   font-weight: 800;
   line-height: 1.34;
+  transition:
+    background-size 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 240ms ease;
 }
 
-#recent-posts > .recent-post-item .article-meta-wrap,
-#recent-posts > .recent-post-item .content {
+#recent-posts .recent-post-item .article-meta-wrap,
+#recent-posts .recent-post-item .content {
   color: var(--xthba-muted);
+}
+
+html.home-motion-ready #recent-posts .recent-post-item.motion-card {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 600ms ease var(--motion-delay, 0ms),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--motion-delay, 0ms),
+    box-shadow 240ms ease,
+    border-color 240ms ease;
+}
+
+html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-visible:not(.is-settled) {
+  will-change: transform, opacity;
+}
+
+html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-settled {
+  transition-delay: 0ms;
+}
+
+html.home-motion-ready #recent-posts .recent-post-item.motion-card:hover .post_cover img {
+  transform: scale(1.001);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-visible.is-settled:hover,
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-visible.is-settled:focus-within {
+    border-color: rgba(0, 166, 166, 0.32);
+    box-shadow: 0 24px 70px rgba(17, 34, 40, 0.14);
+    transform: translate3d(0, -4px, 0);
+  }
+
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-visible.is-settled:hover .post_cover img,
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-visible.is-settled:focus-within .post_cover img {
+    filter: saturate(1.03) contrast(1.07);
+    transform: scale(1.035);
+  }
+
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-visible.is-settled:hover .article-title,
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-visible.is-settled:focus-within .article-title {
+    background-size: 100% 2px;
+  }
+}
+
+html.home-motion-ready #recent-posts .recent-post-item.motion-card.is-visible.is-settled:active {
+  transform: translate3d(0, -1px, 0) scale(0.985);
+  transition-duration: 100ms;
 }
 
 .post-shelf-panel {
@@ -320,6 +471,10 @@ body {
   overflow: hidden;
 }
 
+#aside-content .fa-shake {
+  animation: none;
+}
+
 #aside-content .card-widget::before {
   display: block;
   height: 3px;
@@ -418,7 +573,7 @@ body {
   background: linear-gradient(180deg, rgba(11, 20, 24, 0.92), rgba(11, 20, 24, 0.98));
 }
 
-[data-theme='dark'] #recent-posts > .recent-post-item,
+[data-theme='dark'] #recent-posts .recent-post-item,
 [data-theme='dark'] #aside-content .card-widget,
 [data-theme='dark'] #page,
 [data-theme='dark'] #post {
@@ -429,6 +584,26 @@ body {
   background:
     linear-gradient(180deg, transparent, rgba(12, 18, 21, 0.72) 62%, var(--xthba-bg)),
     repeating-linear-gradient(90deg, rgba(0, 216, 216, 0.10) 0 1px, transparent 1px 92px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-motion-ready #page-header.full_page .motion-hero-media,
+  html.home-motion-ready #page-header.full_page .motion-hero-kicker,
+  html.home-motion-ready #page-header.full_page .motion-hero-title-line,
+  html.home-motion-ready #page-header.full_page #site-subtitle,
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card,
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card .post_cover img {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card:hover,
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card:focus-within,
+  html.home-motion-ready #recent-posts .recent-post-item.motion-card:active {
+    transform: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -450,6 +625,10 @@ body {
     white-space: normal;
   }
 
+  .motion-hero-kicker {
+    white-space: normal;
+  }
+
   #site-subtitle {
     max-width: 330px;
     font-size: 0.95rem;
@@ -463,7 +642,7 @@ body {
     width: calc(100% - 20px);
   }
 
-  #recent-posts > .recent-post-item .recent-post-info {
+  #recent-posts .recent-post-item .recent-post-info {
     padding: 1.2rem;
   }
 }

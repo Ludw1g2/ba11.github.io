@@ -43,7 +43,7 @@ favicon: /img/favicon.svg
 
 avatar:
   img: /img/avatar.svg
-  effect: true
+  effect: false
 
 disable_top_img: false
 default_top_img: /img/embedded-lab-hero.png
@@ -287,8 +287,7 @@ busuanzi:
 # --------------------------------------
 # Animation
 # --------------------------------------
-enter_transitions:
-  enable: false
+enter_transitions: false
 
 # Page Animation
 # Effect: fade | slide-up | slide-down | slide-right | slide-left | zoom-in | zoom-out
@@ -304,4 +303,5 @@ inject:
   head:
     - <link rel="stylesheet" href="/css/embedded-lab.css">
   bottom:
+    - <script src="/js/portfolio-motion.js"></script>
     - <script src="/js/post-shelf-manager.js"></script>
