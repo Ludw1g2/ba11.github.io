@@ -11,6 +11,8 @@ tags:
   - 检索评测
   - 混合检索
 description: 在上一节本地知识库上建立可重复的检索评测，计算 Recall@K 和 MRR，加入中文 BM25 与 RRF 混合排序，并用失败案例决定参数。
+cover: /img/covers/articles/rag-02-hybrid-retrieval-evaluation.png
+top_img: /img/covers/articles/rag-02-hybrid-retrieval-evaluation.png
 ---
 
 > **系列导航：** [本地知识库](/2026/07/18/Agent开发/RAG与Dify/rag-01-local-knowledge-base/) → 混合检索与评测（本文） → [引用、拒答与防注入](/2026/07/20/Agent开发/RAG与Dify/rag-03-citation-api-guardrails/) → [Dify 自托管](/2026/07/21/Agent开发/RAG与Dify/dify-01-self-hosted-deployment/) → [Knowledge API 自动化](/2026/07/22/Agent开发/RAG与Dify/dify-02-knowledge-api-automation/) → [测试用例 Workflow](/2026/07/23/Agent开发/RAG与Dify/dify-03-testcase-workflow/)

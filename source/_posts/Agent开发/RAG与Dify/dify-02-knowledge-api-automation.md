@@ -11,6 +11,8 @@ tags:
   - RAG
   - Python
 description: 使用当前 Dify Knowledge API 创建知识库、按文本上传 Markdown、轮询异步索引、执行检索测试，并处理重复运行、超时与接口版本差异。
+cover: /img/covers/articles/dify-02-knowledge-api-automation.png
+top_img: /img/covers/articles/dify-02-knowledge-api-automation.png
 ---
 
 > **系列导航：** [本地知识库](/2026/07/18/Agent开发/RAG与Dify/rag-01-local-knowledge-base/) → [混合检索与评测](/2026/07/19/Agent开发/RAG与Dify/rag-02-hybrid-retrieval-evaluation/) → [引用、拒答与防注入](/2026/07/20/Agent开发/RAG与Dify/rag-03-citation-api-guardrails/) → [Dify 自托管](/2026/07/21/Agent开发/RAG与Dify/dify-01-self-hosted-deployment/) → Knowledge API 自动化（本文） → [测试用例 Workflow](/2026/07/23/Agent开发/RAG与Dify/dify-03-testcase-workflow/)

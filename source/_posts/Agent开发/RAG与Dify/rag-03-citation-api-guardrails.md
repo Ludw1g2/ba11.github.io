@@ -11,6 +11,8 @@ tags:
   - Prompt Injection
   - Guardrails
 description: 把混合检索接入 OpenAI 兼容模型，实现 FastAPI 问答接口、证据编号、低分拒答、结构化输出、防提示注入和自动化测试。
+cover: /img/covers/articles/rag-03-citation-api-guardrails.png
+top_img: /img/covers/articles/rag-03-citation-api-guardrails.png
 ---
 
 > **系列导航：** [本地知识库](/2026/07/18/Agent开发/RAG与Dify/rag-01-local-knowledge-base/) → [混合检索与评测](/2026/07/19/Agent开发/RAG与Dify/rag-02-hybrid-retrieval-evaluation/) → 引用、拒答与防注入（本文） → [Dify 自托管](/2026/07/21/Agent开发/RAG与Dify/dify-01-self-hosted-deployment/) → [Knowledge API 自动化](/2026/07/22/Agent开发/RAG与Dify/dify-02-knowledge-api-automation/) → [测试用例 Workflow](/2026/07/23/Agent开发/RAG与Dify/dify-03-testcase-workflow/)

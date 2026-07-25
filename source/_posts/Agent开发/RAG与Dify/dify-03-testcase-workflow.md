@@ -11,6 +11,8 @@ tags:
   - 结构化输出
   - RAG
 description: 用 Dify Workflow 把脱敏需求转换成带证据的结构化测试用例，完整配置知识检索、LLM、Code 校验、失败修复、API 发布与回归测试。
+cover: /img/covers/articles/dify-03-testcase-workflow.png
+top_img: /img/covers/articles/dify-03-testcase-workflow.png
 ---
 
 > **系列导航：** [本地知识库](/2026/07/18/Agent开发/RAG与Dify/rag-01-local-knowledge-base/) → [混合检索与评测](/2026/07/19/Agent开发/RAG与Dify/rag-02-hybrid-retrieval-evaluation/) → [引用、拒答与防注入](/2026/07/20/Agent开发/RAG与Dify/rag-03-citation-api-guardrails/) → [Dify 自托管](/2026/07/21/Agent开发/RAG与Dify/dify-01-self-hosted-deployment/) → [Knowledge API 自动化](/2026/07/22/Agent开发/RAG与Dify/dify-02-knowledge-api-automation/) → 测试用例 Workflow（本文）

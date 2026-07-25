@@ -11,6 +11,8 @@ tags:
   - Embedding
   - Python
 description: 从一个脱敏的嵌入式测试知识库出发，完整实现文档加载、标题感知切片、中文向量化、Qdrant 入库、检索与结果验收。
+cover: /img/covers/articles/rag-01-local-knowledge-base.png
+top_img: /img/covers/articles/rag-01-local-knowledge-base.png
 ---
 
 > **系列导航：** 本地知识库（本文） → [混合检索与评测](/2026/07/19/Agent开发/RAG与Dify/rag-02-hybrid-retrieval-evaluation/) → [引用、拒答与防注入](/2026/07/20/Agent开发/RAG与Dify/rag-03-citation-api-guardrails/) → [Dify 自托管](/2026/07/21/Agent开发/RAG与Dify/dify-01-self-hosted-deployment/) → [Knowledge API 自动化](/2026/07/22/Agent开发/RAG与Dify/dify-02-knowledge-api-automation/) → [测试用例 Workflow](/2026/07/23/Agent开发/RAG与Dify/dify-03-testcase-workflow/)
