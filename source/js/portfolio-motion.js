@@ -37,7 +37,7 @@
 
     var kicker = document.createElement('div')
     kicker.className = 'motion-hero-kicker'
-    kicker.textContent = 'MCU / Linux Kernel / C Networking'
+    kicker.textContent = 'STM32 / RK3568 Linux / Edge AI'
     siteInfo.insertBefore(kicker, title)
 
     var titleLine = document.createElement('span')

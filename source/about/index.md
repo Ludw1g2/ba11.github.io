@@ -6,6 +6,19 @@ type: about
 
 ## 关于我
 
+<section class="x-about-brief">
+  <div class="x-about-brief__main">
+    <p class="x-about-brief__label">Embedded Software Candidate</p>
+    <h2>把硬件、系统和日志都接进同一个可验证闭环</h2>
+    <p>我更关注真实工程里的模块边界、异常路径、上板记录和长期维护成本。项目会标明已验证内容，也会把未完成边界写清楚。</p>
+  </div>
+  <div class="x-about-brief__side">
+    <span>福州大学 · 物联网工程</span>
+    <strong>嵌入式软件开发</strong>
+    <span>STM32 / FreeRTOS / RK3568 Linux / C/C++</span>
+  </div>
+</section>
+
 我是刘伟杰，福州大学（211）物联网工程专业 2023 级本科生（2023.9 - 2027.6），绩点 3.3，专业排名 15/59（前 20%）。求职方向为嵌入式软件开发工程师。
 
 目前主要在整理和实践嵌入式方向的工程：STM32 固件、FreeRTOS 任务设计、LVGL 显示、传感器驱动、外部 Flash、OTA、低功耗以及 Linux/C/C++ 网络编程。最近的项目主线分为两类：一类是基于 STM32F4 的低功耗骑行数据边缘终端（RidePulse），覆盖 RTOS、传感器、UI、存储和 OTA；另一类是基于 RK3568 Linux 的边缘系统，包括 CAN-Video 车载边缘网关（Car Gateway）和边缘 AI 无人零售终端（RK3568 Edge AI Retail），重点放在 SocketCAN、SQLite、OpenCV、Qt、V4L2、RKNN、交叉编译和板端部署。

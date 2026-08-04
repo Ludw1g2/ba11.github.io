@@ -103,8 +103,8 @@ subtitle:
   effect: false
   source: false
   sub:
-    - STM32F411 | FreeRTOS | LVGL | RidePulse 自行车码表
-    - 传感器驱动、外部 Flash、OTA 与低功耗调试记录
+    - STM32F411 | FreeRTOS | LVGL | RK3568 Linux
+    - SocketCAN、V4L2、Qt、RKNN 与边缘系统调试记录
 
 index_layout: 1
 
@@ -180,7 +180,7 @@ aside:
       link: https://github.com/xthba11
   card_announcement:
     enable: true
-    content: 福州大学物联网工程在读，曾于星网锐捷实习。正在完善 RidePulse 自行车码表项目，记录嵌入式开发中的真实代码、调试日志和踩坑经验。
+    content: 福州大学物联网工程在读，曾于星网锐捷实习。正在整理 RidePulse、Car Gateway 和 RK3568 Edge AI Retail，记录真实代码、构建部署、上板日志和踩坑经验。
   card_recent_post:
     enable: true
     limit: 5

@@ -9,6 +9,75 @@ top_img: /img/embedded-lab-hero.png
 
 这里不只放项目名字，也尽量记录每个项目的来源、当前状态、代码结构、已经验证的功能、遇到的问题和下一步。已经有真实代码和调试记录的项目会放在前面；还在构思阶段的项目会明确标成实验计划。
 
+<section class="x-project-hero">
+  <div class="x-project-hero__copy">
+    <p class="x-project-hero__label">Embedded Portfolio</p>
+    <h2>从 MCU 固件到 RK3568 Linux 边缘系统</h2>
+    <p>每个项目都尽量保留真实代码结构、构建命令、上板记录、测试边界和排障过程。</p>
+  </div>
+  <div class="x-project-hero__metrics" aria-label="项目方向概览">
+    <span><strong>3</strong> 条主线</span>
+    <span><strong>STM32</strong> RTOS/UI/OTA</span>
+    <span><strong>RK3568</strong> CAN/AI/Qt</span>
+  </div>
+</section>
+
+<section class="x-featured-projects" aria-label="代表项目">
+  <article class="x-featured-card x-featured-card--lead">
+    <div class="x-featured-card__meta">STM32F411 · FreeRTOS · LVGL</div>
+    <h3>RidePulse 自行车码表</h3>
+    <p>低功耗骑行数据边缘终端，覆盖传感器采集、LVGL 交互、LittleFS 存储、Ymodem/BLE OTA 和异常恢复。</p>
+    <div class="x-featured-card__tags">
+      <span>FreeRTOS</span>
+      <span>LVGL</span>
+      <span>LittleFS</span>
+      <span>OTA</span>
+    </div>
+    <a href="/2026/01/10/项目实战/RidePulse/ridepulse-project-overview/">查看项目系列</a>
+  </article>
+
+  <article class="x-featured-card">
+    <div class="x-featured-card__meta">RK3568 · SocketCAN · SQLite</div>
+    <h3>Car Gateway 车载边缘网关</h3>
+    <p>CAN 接收、信号解析、告警诊断、SQLite 回放、OpenCV 车道检测和 Qt Dashboard 的边缘网关原型。</p>
+    <div class="x-featured-card__tags">
+      <span>SocketCAN</span>
+      <span>SQLite</span>
+      <span>OpenCV</span>
+      <span>Qt</span>
+    </div>
+    <a href="/2026/06/24/项目实战/Car_Gateway/car-gateway-01-architecture-and-build/">查看项目系列</a>
+  </article>
+
+  <article class="x-featured-card">
+    <div class="x-featured-card__meta">RK3568 · V4L2 · RKNN</div>
+    <h3>Edge AI Retail 无人零售终端</h3>
+    <p>从 V4L2 摄像头、Qt 预览、YOLO/RKNN 模型转换到交易、视频、网络和监控边界的端侧 AI 工程。</p>
+    <div class="x-featured-card__tags">
+      <span>V4L2</span>
+      <span>RKNN</span>
+      <span>Qt</span>
+      <span>C++17</span>
+    </div>
+    <a href="/2026/08/04/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-01-architecture-build/">查看项目系列</a>
+  </article>
+</section>
+
+<section class="x-project-stack">
+  <div>
+    <strong>MCU 侧</strong>
+    <span>任务划分、驱动抽象、低功耗、Flash 文件系统、Bootloader/OTA</span>
+  </div>
+  <div>
+    <strong>Linux 侧</strong>
+    <span>SocketCAN、V4L2、SQLite、CMake、Qt、OpenCV、交叉编译</span>
+  </div>
+  <div>
+    <strong>AI 边缘侧</strong>
+    <span>YOLO、ONNX、RKNN Runtime、INT8 量化、板端推理验证</span>
+  </div>
+</section>
+
 ## RidePulse：STM32 自行车码表
 
 ### 项目背景
@@ -80,6 +149,112 @@ Bicycle_Watch/
 - [轮速采集：霍尔传感器、EXTI 中断与速度里程计算](/2026/07/16/项目实战/RidePulse/ridepulse-wheel-speed-distance/)
 - [LVGL 码表主界面：速度大数字、骑行时间、里程和心率刷新](/2026/07/16/项目实战/RidePulse/ridepulse-lvgl-bike-ui/)
 - [LittleFS 骑行记录：外部 Flash 文件系统在 STM32 码表中的应用](/2026/07/16/项目实战/RidePulse/ridepulse-littlefs-ride-record/)
+
+## Car Gateway：RK3568 CAN-Video 车载边缘网关
+
+### 项目背景
+
+Car Gateway 是一个基于 RK3568 Linux 的车载边缘网关原型，目标不是只做 `candump` 包装，而是把 CAN 接收、协议解析、车辆状态管理、告警诊断、SQLite 存储、故障回放、OpenCV 车道检测和 Qt Dashboard 组合成一个可测试的工程闭环。
+
+这个项目最看重“验证边界”：PC 侧通过 vcan、Python ECU 模拟器和 CTest 验证大部分后端逻辑，RK3568 侧完成 `can0 loopback` 级别联调，并明确记录视频融合链路和实际外部 CAN 总线尚未完整上板的部分。
+
+### 当前状态
+
+- 已完成：C++11/CMake 工程、SocketCAN 接收、阻塞队列、信号解析、状态快照、告警生命周期、SQLite 存储、CAN 回放、故障快照、状态服务、Qt Dashboard、OpenCV 车道检测。
+- 已验证：13 个后端自动化测试通过，覆盖队列、解析、状态管理、诊断、告警、SQLite、路由、回放和快照等模块。
+- 上板记录：RK3568 上完成交叉编译、部署、`can0 loopback`、Qt 显示和摄像头资源冲突排查。
+- 未完成边界：真实整车外部 CAN 总线、Gateway 侧完整视频融合上板、RK3568 到 PC 的 JPEG 视频传输仍需继续补齐。
+
+### 核心链路
+
+```text
+SocketCAN / ECU Simulator
+  -> BlockingQueue
+  -> SignalParser
+  -> VehicleStateManager
+  -> AlarmManager / DiagnosticRuleEngine
+  -> SQLiteStorage / FaultSnapshotRecorder
+  -> StatusServer / Qt Dashboard
+
+USB Camera
+  -> OpenCV Lane Detection
+  -> FusionStateManager
+```
+
+### 技术栈
+
+| 模块 | 内容 |
+|------|------|
+| 平台 | RK3568 Linux、Ubuntu PC |
+| 构建 | CMake、C++11、CTest |
+| CAN | SocketCAN、vcan、can-utils、Python ECU 模拟器 |
+| 存储 | SQLite 原始帧、解析信号、告警、快照 |
+| 视觉 | OpenCV 车道线检测 |
+| UI | Qt Dashboard、状态服务 |
+| 验证 | 单元测试、集成测试、loopback 上板记录 |
+
+### 系列文章
+
+- [架构与构建：从需求到可运行的 CAN-Video 边缘网关](/2026/06/24/项目实战/Car_Gateway/car-gateway-01-architecture-and-build/)
+- [SocketCAN 与 ECU 模拟](/2026/06/25/项目实战/Car_Gateway/car-gateway-02-socketcan-queue-simulator/)
+- [信号解析与状态诊断](/2026/06/26/项目实战/Car_Gateway/car-gateway-03-signal-state-diagnostics/)
+- [存储、路由、回放与快照](/2026/06/27/项目实战/Car_Gateway/car-gateway-04-storage-routing-replay-snapshot/)
+- [车道检测与状态融合](/2026/06/28/项目实战/Car_Gateway/car-gateway-05-lane-detection-fusion/)
+- [状态服务与 Qt Dashboard](/2026/06/29/项目实战/Car_Gateway/car-gateway-06-status-server-qt-dashboard/)
+- [RK3568 上板联调](/2026/06/30/项目实战/Car_Gateway/car-gateway-07-rk3568-deployment/)
+
+## Edge AI Retail：RK3568 边缘 AI 无人零售终端
+
+### 项目背景
+
+Edge AI Retail 是一个面向无人零售终端的 RK3568 Linux 边缘 AI 工程，目标是把摄像头采集、NPU 推理、Qt 终端显示、交易状态、本地存储、视频编码、后台通信、音频提示和运行监控整理到一个长期运行的端侧系统里。
+
+当前项目已经完成可构建骨架、配置/日志/生命周期、V4L2 摄像头采集、Qt 预览界面、AI 推理抽象、RKNN detector 封装和模型转换问题记录。交易、数据库、H.264、TCP、ALSA 和后台系统仍按模块边界预留，未把规划内容伪装成已完成。
+
+### 当前状态
+
+- 已完成：C++17/CMake 终端工程、`AppContext` 生命周期、配置校验、日志、V4L2 采集、假摄像头测试、Qt 终端预览、AI worker、fake detector、RKNN detector 封装。
+- 模型链路：完成 YOLO/ONNX 到 RKNN 的转换流程整理，定位单输出 INT8 量化导致类别分数归零的问题，改用 boxes/classes split 输出模型。
+- 板端记录：RK3568 上记录 RKNN Runtime 1.3.0 与模型版本不匹配问题，升级到 2.3.2 后完成最小加载、推理和释放验证。
+- 未完成边界：完整购物车交易、SQLite 交易存储、MPP H.264 编码、TCP 后台通信、ALSA 语音提示和后台管理系统仍需继续接入。
+
+### 核心链路
+
+```text
+V4L2 Camera
+  -> MMAP buffer / poll
+  -> bounded subscriptions
+  -> Qt Preview
+  -> AI Worker
+  -> RKNN Detector / Fake Detector
+  -> Detection Overlay
+
+Future modules
+  -> TradeEngine
+  -> SQLite
+  -> H.264 / TCP
+  -> ALSA / RuntimeMonitor
+```
+
+### 技术栈
+
+| 模块 | 内容 |
+|------|------|
+| 平台 | RK3568 Linux、Ubuntu PC |
+| 构建 | CMake、C++17、交叉编译 |
+| 摄像头 | V4L2、MJPG/YUYV、MMAP、poll stop wake-up |
+| UI | Qt Widgets、OpenCV 图像转换、eglfs/wayland/linuxfb |
+| AI | YOLO、ONNX、RKNN Runtime、INT8 量化、NMS |
+| 预留 | SQLite、MPP H.264、TCP、ALSA、Runtime Monitor |
+
+### 系列文章
+
+- [架构与构建：从项目计划到可构建终端骨架](/2026/08/04/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-01-architecture-build/)
+- [V4L2 摄像头采集与 Qt 终端预览](/2026/08/05/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-02-camera-qt-preview/)
+- [YOLO 商品检测到 RKNN NPU 部署](/2026/08/06/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-03-yolo-rknn-npu/)
+- [交易状态、配置校验与本地数据边界](/2026/08/07/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-04-trade-config-database/)
+- [视频编码、设备通信、音频提示与运行监控设计](/2026/08/08/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-05-video-network-audio-monitor/)
+- [交叉编译、部署、Qt 显示与板端排障](/2026/08/09/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-06-rk3568-deploy-debug/)
 
 ## 后续实验计划
 
