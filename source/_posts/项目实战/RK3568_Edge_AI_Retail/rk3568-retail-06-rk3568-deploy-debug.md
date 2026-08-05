@@ -11,6 +11,8 @@ tags:
   - eglfs
   - RKNN
 description: 整理 RK3568 无人零售终端从 PC 构建到板端部署的完整命令，包括工具链、部署目录、Qt eglfs/wayland/linuxfb、触屏、原系统 UI 处理、摄像头和 RKNN Runtime 排障。
+cover: /img/covers/articles/rk3568-retail-06-rk3568-deploy-debug.png
+top_img: /img/covers/articles/rk3568-retail-06-rk3568-deploy-debug.png
 ---
 
 > **系列导航：** [架构与构建](/2026/08/04/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-01-architecture-build/) → [V4L2 摄像头与 Qt 终端预览](/2026/08/05/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-02-camera-qt-preview/) → [YOLO 到 RKNN 的模型部署](/2026/08/06/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-03-yolo-rknn-npu/) → [交易、配置与本地数据边界](/2026/08/07/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-04-trade-config-database/) → [视频、网络、音频与运行监控](/2026/08/08/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-05-video-network-audio-monitor/) → RK3568 交叉编译、部署与板端排障（本文）
@@ -546,4 +548,3 @@ RKNN 先最小加载再集成
 ```
 
 嵌入式 Linux 项目真正花时间的，经常不是写业务逻辑，而是把显示、输入、摄像头、运行库、系统 UI 和部署路径一项项理顺。把这些命令和边界整理成文档，后面每次上板都会省很多时间。
-

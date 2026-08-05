@@ -11,6 +11,8 @@ tags:
   - ALSA
   - 运行监控
 description: 基于当前工程的 video/network/audio/monitor 接口占位，整理无人零售终端远程预览、设备心跳、命令下发、语音提示和运行状态统计的工程设计。
+cover: /img/covers/articles/rk3568-retail-05-video-network-audio-monitor.png
+top_img: /img/covers/articles/rk3568-retail-05-video-network-audio-monitor.png
 ---
 
 > **系列导航：** [架构与构建](/2026/08/04/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-01-architecture-build/) → [V4L2 摄像头与 Qt 终端预览](/2026/08/05/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-02-camera-qt-preview/) → [YOLO 到 RKNN 的模型部署](/2026/08/06/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-03-yolo-rknn-npu/) → [交易、配置与本地数据边界](/2026/08/07/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-04-trade-config-database/) → 视频、网络、音频与运行监控（本文） → [RK3568 交叉编译、部署与板端排障](/2026/08/09/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-06-rk3568-deploy-debug/)
@@ -394,4 +396,3 @@ log: auth_token configured=true
 ```
 
 这样无人零售终端才不是“摄像头 + 模型”的拼接，而是一个能长期运行、能排障、能恢复、能解释自己状态的边缘设备。
-

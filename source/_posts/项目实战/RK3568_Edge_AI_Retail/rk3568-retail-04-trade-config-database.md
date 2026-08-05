@@ -11,6 +11,8 @@ tags:
   - SQLite
   - 配置管理
 description: 梳理无人零售终端从商品检测到购物车、交易记录和本地持久化的设计边界，并结合当前源码中的配置校验、交易类型和数据库接口说明后续实现路径。
+cover: /img/covers/articles/rk3568-retail-04-trade-config-database.png
+top_img: /img/covers/articles/rk3568-retail-04-trade-config-database.png
 ---
 
 > **系列导航：** [架构与构建](/2026/08/04/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-01-architecture-build/) → [V4L2 摄像头与 Qt 终端预览](/2026/08/05/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-02-camera-qt-preview/) → [YOLO 到 RKNN 的模型部署](/2026/08/06/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-03-yolo-rknn-npu/) → 交易、配置与本地数据边界（本文） → [视频、网络、音频与运行监控](/2026/08/08/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-05-video-network-audio-monitor/) → [RK3568 交叉编译、部署与板端排障](/2026/08/09/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-06-rk3568-deploy-debug/)
@@ -386,4 +388,3 @@ UI 只负责展示快照。
 ```
 
 这样项目从“能识别商品”走向“能可靠处理一笔交易”时，结构不会散掉。
-

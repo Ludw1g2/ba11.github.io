@@ -11,6 +11,8 @@ tags:
   - NPU
   - INT8量化
 description: 记录无人零售商品检测模型从 ONNX 到 RKNN 的转换、INT8 校准集、split 输出模型、RKNN Runtime 版本问题、C++ 推理封装和 Qt 预览中的 AI 工作线程。
+cover: /img/covers/articles/rk3568-retail-03-yolo-rknn-npu.png
+top_img: /img/covers/articles/rk3568-retail-03-yolo-rknn-npu.png
 ---
 
 > **系列导航：** [架构与构建](/2026/08/04/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-01-architecture-build/) → [V4L2 摄像头与 Qt 终端预览](/2026/08/05/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-02-camera-qt-preview/) → YOLO 到 RKNN 的模型部署（本文） → [交易、配置与本地数据边界](/2026/08/07/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-04-trade-config-database/) → [视频、网络、音频与运行监控](/2026/08/08/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-05-video-network-audio-monitor/) → [RK3568 交叉编译、部署与板端排障](/2026/08/09/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-06-rk3568-deploy-debug/)
@@ -518,4 +520,3 @@ preview_->setFrame(image, frame.frame_id,
 ```text
 已完成 YOLO 商品检测模型的 RKNN 转换流程记录，定位并解决单输出 INT8 类别分数量化为 0 的问题，改用 boxes/classes split 输出模型，并在 RK3568 NPU Runtime 2.3.2 上完成加载、推理和释放验证；终端侧已实现 InferenceEngine、RknnDetector、fake detector、AI worker 和 Qt 检测框叠加路径。
 ```
-

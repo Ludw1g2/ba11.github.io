@@ -11,6 +11,8 @@ tags:
   - CMake
   - C++17
 description: 基于真实 RK3568-Edge-AI-Retail-System 工程，梳理无人零售终端的需求边界、模块拆分、CMake 构建开关、AppContext 生命周期、配置与日志，以及 PC/RK3568 双环境验证方式。
+cover: /img/covers/articles/rk3568-retail-01-architecture-build.png
+top_img: /img/covers/articles/rk3568-retail-01-architecture-build.png
 ---
 
 > **系列导航：** 架构与构建（本文） → [V4L2 摄像头与 Qt 终端预览](/2026/08/05/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-02-camera-qt-preview/) → [YOLO 到 RKNN 的模型部署](/2026/08/06/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-03-yolo-rknn-npu/) → [交易、配置与本地数据边界](/2026/08/07/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-04-trade-config-database/) → [视频、网络、音频与运行监控](/2026/08/08/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-05-video-network-audio-monitor/) → [RK3568 交叉编译、部署与板端排障](/2026/08/09/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-06-rk3568-deploy-debug/)
@@ -395,4 +397,3 @@ RK3568 Qt 终端构建的产物应该是 AArch64 ELF，并且动态依赖里应�
 7. 后续加入 RKNN、MPP、TCP、SQLite 时，有地方放，也有生命周期可以接。
 
 我认为嵌入式 Linux 项目最容易失控的地方不是某个 API 不会调，而是刚开始没有把“长期运行的进程”当成一个系统来设计。这个工程的第一步，就是先把系统的骨架立起来。
-

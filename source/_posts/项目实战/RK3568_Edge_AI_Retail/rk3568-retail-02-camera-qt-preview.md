@@ -11,6 +11,8 @@ tags:
   - OpenCV
   - 摄像头
 description: 记录 RK3568 无人零售终端中 V4L2 摄像头打开、格式协商、MMAP buffer、poll 停止唤醒、有界订阅队列，以及 Qt Widgets 预览界面的实现边界。
+cover: /img/covers/articles/rk3568-retail-02-camera-qt-preview.png
+top_img: /img/covers/articles/rk3568-retail-02-camera-qt-preview.png
 ---
 
 > **系列导航：** [架构与构建](/2026/08/04/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-01-architecture-build/) → V4L2 摄像头与 Qt 终端预览（本文） → [YOLO 到 RKNN 的模型部署](/2026/08/06/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-03-yolo-rknn-npu/) → [交易、配置与本地数据边界](/2026/08/07/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-04-trade-config-database/) → [视频、网络、音频与运行监控](/2026/08/08/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-05-video-network-audio-monitor/) → [RK3568 交叉编译、部署与板端排障](/2026/08/09/项目实战/RK3568_Edge_AI_Retail/rk3568-retail-06-rk3568-deploy-debug/)
@@ -492,4 +494,3 @@ Qt preview paintEvent
 ```
 
 后续真正接入商品识别、购物车和后台通信时，这条链路不需要推倒重写，只需要让 AI result 和 trade transaction 从“显示数据”变成“业务事件”。
-
