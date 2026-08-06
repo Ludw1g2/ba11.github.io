@@ -210,13 +210,17 @@ aside:
 # --------------------------------------
 # Search
 # --------------------------------------
-local_search:
-  enable: true
-  preloader: true
-  encode: solved
-  defer_time: 0
-  json_path: /sw.min.js
-  search_str: true
+search:
+  use: local_search
+  placeholder: 搜索文章标题、标签或正文
+  local_search:
+    preload: true
+    top_n_per_article: 2
+    unescape: true
+    pagination:
+      enable: true
+      hitsPerPage: 8
+    CDN:
 
 # --------------------------------------
 # Donate
@@ -305,3 +309,4 @@ inject:
   bottom:
     - <script src="/js/portfolio-motion.js"></script>
     - <script src="/js/post-shelf-manager.js"></script>
+    - <script src="/js/site-maintenance.js"></script>
