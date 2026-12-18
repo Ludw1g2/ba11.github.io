@@ -4,8 +4,8 @@
 
 # Site
 title: XTHBA 嵌入式实验室
-subtitle: 'STM32 项目、FreeRTOS、LVGL、传感器与 Linux 调试记录'
-description: 'STM32F411 | FreeRTOS | LVGL | 传感器驱动 | Linux 驱动 | C 网络编程'
+subtitle: 'STM32 固件、RK3568 Linux、边缘 AI 与工程调试记录'
+description: 'STM32F411 | FreeRTOS | LVGL | RK3568 | SocketCAN | V4L2 | RKNN | C/C++ 网络编程'
 author: XTHBA
 language: zh-CN
 timezone: Asia/Shanghai
